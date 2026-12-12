@@ -219,6 +219,21 @@ def test_every_source_down_gives_an_all_imputed_row():
     assert filled[[f"{n}_missing" for n in registry.NAMES]].eq(1.0).all(axis=None)
 
 
+class NoImages:
+    """An SDO connector that couldn't reach the server: no image for any cut-off."""
+
+    def latest(self, cutoffs, accept=None):
+        return {c: (None, None) for c in cutoffs}
+
+
+def test_sdo_with_no_images_is_not_reported_ok():
+    sources = {k: Failing() for k in fi.default_sources()}
+    sources["sdo"] = NoImages()
+    inputs, report = fi.fetch_inputs(T0, sources=sources, budget=5)
+    assert report["sources"]["sdo"] == "no images"
+    assert report["rows"]["aia_images"] == 0
+
+
 class Static:
     def __init__(self, frame):
         self.frame = frame

@@ -15,12 +15,17 @@ Event kinds (rules in `run_events`):
             fell back, few regressors (< MIN_REGRESSOR_SHARE observed),
             undeclared host
     info    missing regressors, source not ok, DNS not captured, run ok,
-            candidate added / removed, cycle
+            candidate added / removed, cycle,
+            SDO unreachable from runner (few regressors where the only gap is the
+            coronal-hole strip, the run's SDO fetch got no image and another run of the
+            same cycle did: the GitHub runner could not reach NASA, not the candidate's
+            fault; when no run of the cycle gets an image it stays a few-regressors alert)
 """
 
 import argparse
 import csv
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,14 +34,37 @@ SLOW_S = 600
 MAX_IMAGE_MB = 15360
 MIN_REGRESSOR_SHARE = 0.75
 FIELDS = ("time", "t0", "candidate", "sha", "variant", "kind", "severity", "detail")
+# the SDO connector's summary line, "[connectors] SDO 0193: 0/15 images"
+_SDO_IMAGES = re.compile(r"\[connectors\] SDO \w+: (\d+)/(\d+) images")
 
 
 def now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def run_events(rec):
-    """[(kind, severity, detail)] for one run record."""
+def sdo_images(rec):
+    """Images the run's SDO fetch got, from its log; None when the log has no SDO line."""
+    m = _SDO_IMAGES.search(rec.get("log") or "")
+    return int(m.group(1)) if m else None
+
+
+def sdo_unreachable(rec, sdo_reached):
+    """True when the run lost only the coronal-hole strip (ch_cm_*), its SDO fetch got no
+    image, and `sdo_reached` (another run of the same cycle got SDO images): the runner
+    could not reach NASA, which says nothing about the candidate."""
+    missing = rec.get("missing_regressors") or []
+    if isinstance(missing, str):
+        missing = [missing]
+    return (sdo_reached and sdo_images(rec) == 0 and bool(missing)
+            and all(str(n).startswith("ch_cm_") for n in missing))
+
+
+def run_events(rec, runner_sdo_outage=False):
+    """[(kind, severity, detail)] for one run record.
+
+    runner_sdo_outage: the run's few regressors are only the coronal-hole strip that its
+    runner could not fetch (sdo_unreachable): an info event, not an alert.
+    """
     ev = []
 
     def add(kind, severity, detail=""):
@@ -62,7 +90,11 @@ def run_events(rec):
         add("fell back", "alert", f"model used: {rec.get('model_used')}")
     obs, total = rec.get("regressors_observed"), rec.get("regressors_total")
     if obs is not None and total:
-        if obs < MIN_REGRESSOR_SHARE * total:
+        if obs < MIN_REGRESSOR_SHARE * total and runner_sdo_outage:
+            add("SDO unreachable from runner", "info",
+                f"{obs}/{total} observed; no SDO image on this runner while other runs of "
+                f"the cycle got them; missing {rec.get('missing_regressors')}")
+        elif obs < MIN_REGRESSOR_SHARE * total:
             add("few regressors", "alert", f"{obs}/{total} observed; missing "
                                            f"{rec.get('missing_regressors')}")
         elif obs < total:
@@ -116,16 +148,18 @@ def cycle(records, runs, t0, candidates):
                      "kind": kind, "severity": "info", "detail": ""})
     state.write_text(json.dumps(candidates, indent=1) + "\n", encoding="utf-8")
     month = f"{t0[:4]}-{t0[4:6]}"
+    recs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(runs).rglob("*.json"))]
+    recs = [r for r in recs if r.get("schema") is not None and r.get("t0") == t0]
+    # some GitHub runners can't reach NASA's servers; if any run of this cycle got SDO
+    # images, a run that got none lost them to its runner, not to an SDO outage
+    sdo_reached = any((sdo_images(r) or 0) > 0 for r in recs)
     filed = 0
-    for path in sorted(Path(runs).rglob("*.json")):
-        rec = json.loads(path.read_text(encoding="utf-8"))
-        if rec.get("schema") is None or rec.get("t0") != t0:
-            continue
+    for rec in recs:
         dest = records / "runs" / month / t0 / f"{rec['candidate']}__{rec['variant']}.json"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
         filed += 1
-        for kind, severity, detail in run_events(rec):
+        for kind, severity, detail in run_events(rec, sdo_unreachable(rec, sdo_reached)):
             rows.append({"time": stamp, "t0": t0, "candidate": rec["candidate"],
                          "sha": rec["sha"], "variant": rec["variant"], "kind": kind,
                          "severity": severity, "detail": detail})
