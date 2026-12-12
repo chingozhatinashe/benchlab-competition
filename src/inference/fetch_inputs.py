@@ -136,6 +136,11 @@ def fetch_inputs(t0, sources=None, budget=BUDGET_SECONDS, ch_lag_hours=None, las
             except Exception as e:
                 status = f"failed: {e!r}"
         report["sources"][name] = status
+    # the SDO connector never raises: when every listing or image fails (a network
+    # outage) it returns no image, which is not "ok"
+    if report["sources"].get("sdo") == "ok" and got["sdo"] and all(
+            taken is None for taken, _ in got["sdo"].values()):
+        report["sources"]["sdo"] = "no images"
 
     plasma = _before(insitu.combine(got.get("swepam"), got.get("swepam_rt")), cutoff)
     mag = _before(insitu.combine(got.get("mag"), got.get("mag_rt")), cutoff)

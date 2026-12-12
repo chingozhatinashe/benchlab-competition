@@ -136,6 +136,58 @@ def test_events_rules():
     assert sev["undeclared host"] == "alert"
 
 
+CH = [f"ch_cm_at_{h}h" for h in range(0, 73, 6)]
+
+
+def sdo_log(images, observed, missing):
+    """A run log whose SDO fetch got `images` of 15 and whose model lacked `missing`."""
+    errors = "" if images else (
+        "[connectors] SDO listing 2026-12-11 00:00:00+00:00: "
+        "URLError(OSError(101, 'Network is unreachable'))\n")
+    return (f"[run] t0=20261211T120000Z submission=sub_local\n{errors}"
+            f"[connectors] SDO 0193: {images}/15 images\n"
+            "[fetch_inputs] inputs in 5.0 s, 4.8 MB: {'swepam': 'ok', 'sdo': 'ok'}\n"
+            f"[inference] linear model: {observed}/29 regressors observed; imputed: none; "
+            f"missing optional {missing if missing else 'none'}\n"
+            "[inference] linear model done in 6.5 s; forecast 333..375 km/s\n")
+
+
+def test_sdo_unreachable_from_one_runner_is_not_an_alert(tmp_path):
+    t0 = "20261211T120000Z"
+    (tmp_path / "records").mkdir()
+    cands = [{"name": "ok-run", "sha": "1111111"}, {"name": "cut-off", "sha": "2222222"}]
+    write_run(tmp_path / "runs", t0, candidate="ok-run", log=sdo_log(15, 29, []),
+              forecast=[400.0] * 72)
+    write_run(tmp_path / "runs", t0, candidate="cut-off", log=sdo_log(0, 16, CH),
+              forecast=[400.0] * 72)
+    alerts = events.cycle(tmp_path / "records", tmp_path / "runs", t0, cands)
+    assert alerts == {}
+    ev_csv = pd.read_csv(next((tmp_path / "records").glob("events/*.csv")))
+    cut = ev_csv[ev_csv["candidate"] == "cut-off"]
+    assert "SDO unreachable from runner" in set(cut["kind"])
+    assert set(cut["severity"]) == {"info"}
+
+
+def test_sdo_unreachable_everywhere_stays_an_alert(tmp_path):
+    t0 = "20261211T120000Z"
+    (tmp_path / "records").mkdir()
+    cands = [{"name": "a", "sha": "1111111"}, {"name": "b", "sha": "2222222"}]
+    for c in ("a", "b"):
+        write_run(tmp_path / "runs", t0, candidate=c, log=sdo_log(0, 16, CH),
+                  forecast=[400.0] * 72)
+    alerts = events.cycle(tmp_path / "records", tmp_path / "runs", t0, cands)
+    assert set(alerts) == {"a", "b"} and "few regressors" in alerts["a"][0]
+
+
+def test_sdo_rule_needs_only_the_strip_missing():
+    rec = {"log": sdo_log(0, 16, CH), "missing_regressors": CH + ["bt_mean_6h"]}
+    assert events.sdo_images(rec) == 0
+    assert not events.sdo_unreachable(rec, sdo_reached=True)
+    assert events.sdo_unreachable({**rec, "missing_regressors": CH}, sdo_reached=True)
+    assert not events.sdo_unreachable({**rec, "missing_regressors": CH}, sdo_reached=False)
+    assert events.sdo_images({"log": LINEAR_LOG}) is None
+
+
 def test_candidate_events():
     prev = [{"name": "a", "sha": "1"}, {"name": "b", "sha": "2"}]
     cur = [{"name": "b", "sha": "3"}, {"name": "c", "sha": "4"}]

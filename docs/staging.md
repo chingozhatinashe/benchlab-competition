@@ -103,7 +103,7 @@ Every event goes to `events/`. Issues are off on this repository, so alerts are 
 | Severity | Events |
 |---|---|
 | alert | build failed, failed (exit code), timeout, invalid output, over budget (run + estimated pull > 900 s), slow (> 600 s), image too large (> 15 GiB), fell back, few regressors (< 75% observed), undeclared host, no record, missed cycle, schedule stale (no cycle for 18 h) |
-| info | run ok, missing regressors, source not ok, dns not captured, candidate added / moved / removed, cycle |
+| info | run ok, missing regressors, source not ok, dns not captured, candidate added / moved / removed, cycle, SDO unreachable from runner (few regressors where only the coronal-hole strip is missing, the run got no SDO image and another run of the cycle did: the GitHub runner could not reach NASA) |
 
 The report lists the last 7 days of alerts and counts the info events.
 
