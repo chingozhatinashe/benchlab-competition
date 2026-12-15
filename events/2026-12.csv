@@ -1918,3 +1918,6 @@ time,t0,candidate,sha,variant,kind,severity,detail
 2026-12-15T06:17:31Z,20261215T060000Z,submitted,942a4518fa0f14bc3a7d928f7cc732c75d569120,bayes,run ok,info,"bayes, 72.5 s, 42/42 regressors"
 2026-12-15T06:17:31Z,20261215T060000Z,submitted,942a4518fa0f14bc3a7d928f7cc732c75d569120,default,run ok,info,"bayes, 113.5 s, 42/42 regressors"
 2026-12-15T06:17:31Z,20261215T060000Z,,,,cycle,info,"11 candidates, 28 runs recorded"
+2026-12-15T06:35:19Z,20261215T000000Z,benchlab,sub_e9dbb623,live,no log,alert,no run log 3:00:00 after the run
+2026-12-15T06:35:19Z,20261215T060000Z,benchlab,sub_e9dbb623,live,run ok,info,"bayes, 114.0 s, 42/42 regressors"
+2026-12-15T06:35:19Z,20261215T060000Z,benchlab,sub_e9dbb623,live,vs staging,info,max |live - staging| 0.58 km/s
