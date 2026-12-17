@@ -121,6 +121,10 @@
   "swepam": "ok",
   "swepam_rt": "ok"
  },
+ "staging": {
+  "max_abs_diff_kms": 0.0,
+  "model_used": "bayes"
+ },
  "start_delay_s": 239,
  "started_at": "2026-12-17T18:03:58Z",
  "t0": "20261217T180000Z",
