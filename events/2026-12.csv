@@ -2235,3 +2235,5 @@ time,t0,candidate,sha,variant,kind,severity,detail
 2026-12-17T12:18:05Z,20261217T120000Z,submitted,942a4518fa0f14bc3a7d928f7cc732c75d569120,default,SDO unreachable from runner,info,"29/42 observed; no SDO image on this runner while other runs of the cycle got them; missing ['ch_cm_at_0h', 'ch_cm_at_6h', 'ch_cm_at_12h', 'ch_cm_at_18h', 'ch_cm_at_24h', 'ch_cm_at_30h', 'ch_cm_at_36h', 'ch_cm_at_42h', 'ch_cm_at_48h', 'ch_cm_at_54h', 'ch_cm_at_60h', 'ch_cm_at_66h', 'ch_cm_at_72h']"
 2026-12-17T12:18:05Z,20261217T120000Z,submitted,942a4518fa0f14bc3a7d928f7cc732c75d569120,default,run ok,info,"bayes, 165.6 s, 29/42 regressors"
 2026-12-17T12:18:05Z,20261217T120000Z,,,,cycle,info,"11 candidates, 28 runs recorded"
+2026-12-17T12:35:14Z,20261217T120000Z,benchlab,sub_e9dbb623,live,run ok,info,"bayes, 96.0 s, 42/42 regressors"
+2026-12-17T12:35:14Z,20261217T120000Z,benchlab,sub_e9dbb623,live,differs from staging,alert,max |live - staging| 34.92 km/s
