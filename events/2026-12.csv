@@ -4016,3 +4016,4 @@ time,t0,candidate,sha,variant,kind,severity,detail
 2026-12-30T12:35:22Z,20261230T120000Z,benchlab,sub_e9dbb623,live,few regressors,alert,"29/42 observed; missing ['ch_cm_at_0h', 'ch_cm_at_6h', 'ch_cm_at_12h', 'ch_cm_at_18h', 'ch_cm_at_24h', 'ch_cm_at_30h', 'ch_cm_at_36h', 'ch_cm_at_42h', 'ch_cm_at_48h', 'ch_cm_at_54h', 'ch_cm_at_60h', 'ch_cm_at_66h', 'ch_cm_at_72h']"
 2026-12-30T12:35:22Z,20261230T120000Z,benchlab,sub_e9dbb623,live,source not ok,info,sdo: timed out
 2026-12-30T12:35:22Z,20261230T120000Z,benchlab,sub_e9dbb623,live,vs staging,info,max |live - staging| 0.08 km/s
+2026-12-30T21:42:13Z,20261230T180000Z,benchlab,sub_e9dbb623,live,run ok,info,"bayes, 35.0 s, 42/42 regressors"
