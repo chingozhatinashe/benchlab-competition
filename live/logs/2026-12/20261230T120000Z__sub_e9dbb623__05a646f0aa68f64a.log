@@ -1,0 +1,30 @@
+[run] t0=20261230T120000Z submission=sub_e9dbb623
+[connectors] ACE epam: 30/30 days in 0.4 s (0 timed out, 0 failed)
+[connectors] ACE archive: 30/30 days in 0.5 s (0 timed out, 0 failed)
+[connectors] ACE swepam: 30/30 days in 0.5 s (0 timed out, 0 failed)
+[connectors] ACE mag: 30/30 days in 1.3 s (0 timed out, 0 failed)
+[connectors] SWPC feed starts at 2026-12-29 12:01:00+00:00, after requested start 2026-12-29 12:00:00+00:00
+[inference] minutes: 33516 from the archive, 226 added from SWPC real time
+[fetch_inputs] pfss: mrzqs261230t1004c2319_122.fits.gz (1.9 h old), 10.3 s
+[connectors] SDO listing 2026-12-28 00:00:00+00:00: URLError(TimeoutError('_ssl.c:990: The handshake operation timed out'))
+[connectors] SDO listing 2026-12-30 00:00:00+00:00: URLError(TimeoutError('_ssl.c:990: The handshake operation timed out'))
+[connectors] SDO listing 2026-12-29 00:00:00+00:00: URLError(TimeoutError('_ssl.c:990: The handshake operation timed out'))
+[connectors] SDO image 2026-12-27 04:58:17+00:00: URLError(OSError(101, 'Network is unreachable'))
+[connectors] SDO image 2026-12-27 22:49:17+00:00: URLError(OSError(101, 'Network is unreachable'))
+[connectors] SDO image 2026-12-27 10:58:41+00:00: URLError(OSError(101, 'Network is unreachable'))
+[connectors] SDO image 2026-12-27 10:48:53+00:00: URLError(OSError(101, 'Network is unreachable'))
+[connectors] SDO image 2026-12-27 04:47:41+00:00: URLError(OSError(101, 'Network is unreachable'))
+[connectors] SDO image 2026-12-27 10:37:29+00:00: URLError(TimeoutError('_ssl.c:990: The handshake operation timed out'))
+[connectors] SDO image 2026-12-27 04:37:29+00:00: URLError(OSError(101, 'Network is unreachable'))
+[connectors] SDO image 2026-12-27 10:28:41+00:00: URLError(OSError(101, 'Network is unreachable'))
+[connectors] SDO image 2026-12-27 04:28:05+00:00: URLError(OSError(101, 'Network is unreachable'))
+[fetch_inputs] sdo: timed out after 300 s
+[fetch_inputs] inputs in 300.1 s, 18.0 MB: {'swepam': 'ok', 'mag': 'ok', 'epam': 'ok', 'swepam_rt': 'ok', 'mag_rt': 'ok', 'sdo': 'timed out', 'flares': 'ok', 'f107': 'ok', 'pfss': 'ok'}
+[inference] bayes model: 29/42 regressors observed; imputed: ['ch_cm_at_0h', 'ch_cm_at_6h', 'ch_cm_at_12h', 'ch_cm_at_18h', 'ch_cm_at_24h', 'ch_cm_at_30h', 'ch_cm_at_36h', 'ch_cm_at_42h', 'ch_cm_at_48h', 'ch_cm_at_54h', 'ch_cm_at_60h', 'ch_cm_at_66h', 'ch_cm_at_72h']
+[inference] bayes model done in 300.4 s; forecast 538..631 km/s
+[connectors] SDO image 2026-12-27 04:16:41+00:00: URLError(TimeoutError('_ssl.c:990: The handshake operation timed out'))
+[connectors] SDO image 2026-12-27 10:17:53+00:00: URLError(TimeoutError('_ssl.c:990: The handshake operation timed out'))
+[run] forecast {"t0": "2026-12-30T12:00:00Z", "valid_from": "2026-12-30T13:00:00Z", "forecast_speed_kms": [631.290459928509, 628.2616131233343, 624.296797174303, 622.2032127451121, 621.0056318046283, 623.5632901749996, 619.1837653529743, 615.2121615316589, 611.8911567134883, 610.4963991538721, 610.3243060388484, 612.6625148287504, 607.8182821286966, 605.1508198159803, 603.1365514093662, 603.4564264514518, 604.725739213683, 612.4001724883302, 605.5627570704722, 605.0044175892798, 604.4261967938278, 602.360485152603, 603.5684541773327, 606.0105775810456, 602.4268924186964, 599.3914308921037, 599.7398366773664, 599.8167852044909, 602.592293353329, 605.3229192571755, 603.5410703305038, 603.0233585182846, 603.2689831352449, 605.1455833281278, 607.1552839645439, 607.0995863499758, 600.9714929314097, 596.9027425290777, 591.9590491629506, 592.0864163790287, 590.6465566007074, 588.473094623061, 582.7951453897068, 577.1293613152704, 570.8630908223109, 572.6439059835664, 575.2420233335442, 573.2857417833004, 571.618083082313, 567.1595561527962, 562.2008309330474, 562.8100108248913, 569.5520077725793, 568.0941505566534, 565.7497611944998, 561.1728266426326, 554.4071418948015, 555.9746605051683, 557.0179897643059, 554.613644615474, 554.7716770339362, 548.7130203782644, 544.9046350516879, 546.7462560218771, 547.8840583183426, 544.164407690102, 543.6050541157911, 541.8931772532918, 537.8497781381071, 543.2557539280099, 545.5745307304873, 541.5615067838384]}
+[run] produced 1451 bytes
+[upload] ok
+[run] done
