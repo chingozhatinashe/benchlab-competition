@@ -65,3 +65,4 @@ time,t0,candidate,sha,variant,kind,severity,detail
 2027-01-01T06:07:40Z,20270101T060000Z,,,,cycle,info,"11 candidates, 28 runs recorded"
 2027-01-01T06:35:16Z,20270101T060000Z,benchlab,sub_e9dbb623,live,run ok,info,"bayes, 24.0 s, 42/42 regressors"
 2027-01-01T06:35:16Z,20270101T060000Z,benchlab,sub_e9dbb623,live,vs staging,info,max |live - staging| 0.3 km/s
+2027-01-01T12:35:37Z,20270101T120000Z,benchlab,sub_e9dbb623,live,run ok,info,"bayes, 35.0 s, 42/42 regressors"
